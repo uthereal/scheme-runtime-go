@@ -5,6 +5,8 @@ import (
 	"reflect"
 
 	"github.com/google/uuid"
+	"github.com/uthereal/scheme-runtime-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-go/pkg/orm/where"
 )
 
 // UUIDColumn represents a strongly-typed column schema for UUID fields.
@@ -113,4 +115,46 @@ func (c UUIDColumn[Model]) ToTypedSlice(slice []any) any {
 		}
 	}
 	return res
+}
+
+// Gt returns a greater-than comparison condition (e.g., column > value).
+func (c UUIDColumn[Model]) Gt(val uuid.UUID) contract.Where {
+	return where.BasicWhere{
+		Column:   c.Name,
+		Operator: contract.OpGreaterThan,
+		Value:    val,
+		Boolean:  contract.BoolAnd,
+	}
+}
+
+// Gte returns a greater-than-or-equal-to comparison condition
+// (e.g., column >= value).
+func (c UUIDColumn[Model]) Gte(val uuid.UUID) contract.Where {
+	return where.BasicWhere{
+		Column:   c.Name,
+		Operator: contract.OpGreaterThanOrEqual,
+		Value:    val,
+		Boolean:  contract.BoolAnd,
+	}
+}
+
+// Lt returns a less-than comparison condition (e.g., column < value).
+func (c UUIDColumn[Model]) Lt(val uuid.UUID) contract.Where {
+	return where.BasicWhere{
+		Column:   c.Name,
+		Operator: contract.OpLessThan,
+		Value:    val,
+		Boolean:  contract.BoolAnd,
+	}
+}
+
+// Lte returns a less-than-or-equal-to comparison condition
+// (e.g., column <= value).
+func (c UUIDColumn[Model]) Lte(val uuid.UUID) contract.Where {
+	return where.BasicWhere{
+		Column:   c.Name,
+		Operator: contract.OpLessThanOrEqual,
+		Value:    val,
+		Boolean:  contract.BoolAnd,
+	}
 }

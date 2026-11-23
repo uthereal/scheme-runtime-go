@@ -19,6 +19,12 @@ type mockDb struct {
 	execErr error
 	// queryRows is the mock rows returned by Query.
 	queryRows *mockRows
+	// queryQueue serves sequential mockRows across multi-page Query calls.
+	queryQueue []*mockRows
+	// recordedSQL captures compiled SQL for each Query call.
+	recordedSQL []string
+	// recordedArgs captures bound arguments for each Query call.
+	recordedArgs [][]any
 	// queryErr is the error returned by Query.
 	queryErr error
 	// queryRowValue is the mock row returned by QueryRow.
@@ -119,11 +125,18 @@ func (m *mockDb) Exec(
 // Query runs a query and returns mock rows.
 func (m *mockDb) Query(
 	_ context.Context,
-	_ string,
-	_ ...any,
+	sql string,
+	args ...any,
 ) (pgx.Rows, error) {
+	m.recordedSQL = append(m.recordedSQL, sql)
+	m.recordedArgs = append(m.recordedArgs, args)
 	if m.queryErr != nil {
 		return nil, m.queryErr
+	}
+	if len(m.queryQueue) > 0 {
+		next := m.queryQueue[0]
+		m.queryQueue = m.queryQueue[1:]
+		return next, nil
 	}
 	return m.queryRows, nil
 }

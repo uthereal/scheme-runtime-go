@@ -2099,3 +2099,223 @@ func Test_Where_WithBoolean(t *testing.T) {
 	res11 := w11.WithBoolean(contract.BoolOr)
 	assert.Equal(t, contract.BoolOr, res11.(where.SubQueryWhere).Boolean)
 }
+
+func Test_QueryBuilder_PaginateByKey(t *testing.T) {
+	compiler := grammar.NewPostgresGrammar()
+
+	tests := []struct {
+		name      string
+		keyCols   []contract.Column[testModel]
+		dir       contract.SortDirection
+		pageSize  uint64
+		wheres    []contract.Where
+		pages     []*mockRows
+		stopAfter int
+		wantIDs   []int64
+		wantCalls int
+		wantSQL2  string
+		wantArgs2 []any
+	}{
+		{
+			name:     "multi-page ascending single key",
+			keyCols:  []contract.Column[testModel]{testSchema.ID},
+			dir:      contract.SortAsc,
+			pageSize: 2,
+			pages: []*mockRows{
+				{
+					cols: []string{"id", "email"},
+					records: [][]any{
+						{int64(1), "a@example.com"},
+						{int64(2), "b@example.com"},
+					},
+				},
+				{
+					cols: []string{"id", "email"},
+					records: [][]any{
+						{int64(3), "c@example.com"},
+					},
+				},
+			},
+			wantIDs:   []int64{1, 2, 3},
+			wantCalls: 2,
+			wantSQL2:  `WHERE "id" > $1 ORDER BY "id" ASC LIMIT 2`,
+			wantArgs2: []any{new(int64(2))},
+		},
+		{
+			name:     "multi-page descending single key",
+			keyCols:  []contract.Column[testModel]{testSchema.ID},
+			dir:      contract.SortDesc,
+			pageSize: 2,
+			pages: []*mockRows{
+				{
+					cols: []string{"id", "email"},
+					records: [][]any{
+						{int64(9), "z@example.com"},
+						{int64(8), "y@example.com"},
+					},
+				},
+				{
+					cols:    []string{"id", "email"},
+					records: [][]any{},
+				},
+			},
+			wantIDs:   []int64{9, 8},
+			wantCalls: 2,
+			wantSQL2:  `WHERE "id" < $1 ORDER BY "id" DESC LIMIT 2`,
+			wantArgs2: []any{new(int64(8))},
+		},
+		{
+			name: "composite key lexicographic expansion",
+			keyCols: []contract.Column[testModel]{
+				testSchema.Email, testSchema.ID,
+			},
+			dir:      contract.SortAsc,
+			pageSize: 1,
+			pages: []*mockRows{
+				{
+					cols:    []string{"id", "email"},
+					records: [][]any{{int64(10), "a@example.com"}},
+				},
+				{
+					cols:    []string{"id", "email"},
+					records: [][]any{},
+				},
+			},
+			wantIDs:   []int64{10},
+			wantCalls: 2,
+			wantSQL2:  `WHERE ("email" > $1 OR ("email" = $2 AND "id" > $3)) ORDER BY "email" ASC, "id" ASC LIMIT 1`,
+			wantArgs2: []any{new("a@example.com"), new("a@example.com"), new(int64(10))},
+		},
+		{
+			name:     "nests top-level OR wheres before keyset predicate",
+			keyCols:  []contract.Column[testModel]{testSchema.ID},
+			dir:      contract.SortAsc,
+			pageSize: 1,
+			wheres: []contract.Where{
+				testSchema.Email.Eq("a@example.com"),
+				testSchema.Email.Eq("b@example.com").WithBoolean(contract.BoolOr),
+			},
+			pages: []*mockRows{
+				{
+					cols:    []string{"id", "email"},
+					records: [][]any{{int64(5), "a@example.com"}},
+				},
+				{
+					cols:    []string{"id", "email"},
+					records: [][]any{},
+				},
+			},
+			wantIDs:   []int64{5},
+			wantCalls: 2,
+			wantSQL2:  `WHERE ("email" = $1 OR "email" = $2) AND "id" > $3 ORDER BY "id" ASC LIMIT 1`,
+			wantArgs2: []any{"a@example.com", "b@example.com", new(int64(5))},
+		},
+		{
+			name:      "early break stops after first page",
+			keyCols:   []contract.Column[testModel]{testSchema.ID},
+			dir:       contract.SortAsc,
+			pageSize:  2,
+			stopAfter: 1,
+			pages: []*mockRows{
+				{
+					cols: []string{"id", "email"},
+					records: [][]any{
+						{int64(1), "a@example.com"},
+						{int64(2), "b@example.com"},
+					},
+				},
+			},
+			wantIDs:   []int64{1},
+			wantCalls: 1,
+		},
+		{
+			name:     "empty result set yields zero items",
+			keyCols:  []contract.Column[testModel]{testSchema.ID},
+			dir:      contract.SortAsc,
+			pageSize: 2,
+			pages: []*mockRows{
+				{cols: []string{"id", "email"}, records: [][]any{}},
+			},
+			wantIDs:   nil,
+			wantCalls: 1,
+		},
+	}
+
+	errTests := []struct {
+		name      string
+		cancelCtx bool
+		queryErr  error
+		wantErr   error
+	}{
+		{
+			name:      "canceled context yields context.Canceled",
+			cancelCtx: true,
+			wantErr:   context.Canceled,
+		},
+		{
+			name:     "query error yields error",
+			queryErr: errors.New("db failed"),
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			db := &mockDb{queryQueue: tt.pages}
+			qb := NewQueryBuilder[testModel, testMutator](
+				db, compiler, testTable, testModelHydrate, testMutatorDehydrate,
+			)
+			for _, w := range tt.wheres {
+				qb.Where(w)
+			}
+			origWheres := len(qb.GetWheres())
+
+			var gotIDs []int64
+			for row, err := range qb.PaginateByKey(
+				context.Background(), tt.keyCols, tt.dir, tt.pageSize,
+			) {
+				require.NoError(t, err)
+				gotIDs = append(gotIDs, row.ID)
+				if tt.stopAfter > 0 && len(gotIDs) == tt.stopAfter {
+					break
+				}
+			}
+
+			assert.Equal(t, tt.wantIDs, gotIDs)
+			assert.Len(t, db.recordedSQL, tt.wantCalls)
+			assert.Len(t, qb.GetWheres(), origWheres)
+			assert.Empty(t, qb.GetOrders())
+			if tt.wantSQL2 != "" {
+				require.GreaterOrEqual(t, len(db.recordedSQL), 2)
+				assert.Contains(t, db.recordedSQL[1], tt.wantSQL2)
+				assert.Equal(t, tt.wantArgs2, db.recordedArgs[1])
+			}
+		})
+	}
+
+	for _, tt := range errTests {
+		t.Run(tt.name, func(t *testing.T) {
+			ctx := context.Background()
+			if tt.cancelCtx {
+				var cancel context.CancelFunc
+				ctx, cancel = context.WithCancel(ctx)
+				cancel()
+			}
+			db := &mockDb{queryErr: tt.queryErr}
+			qb := NewQueryBuilder[testModel, testMutator](
+				db, compiler, testTable, testModelHydrate, testMutatorDehydrate,
+			)
+
+			var gotErr error
+			for _, err := range qb.PaginateByKey(
+				ctx, []contract.Column[testModel]{testSchema.ID},
+				contract.SortAsc, 2,
+			) {
+				gotErr = err
+			}
+			require.Error(t, gotErr)
+			if tt.wantErr != nil {
+				require.ErrorIs(t, gotErr, tt.wantErr)
+			}
+		})
+	}
+}
