@@ -77,13 +77,23 @@ func (c NullableIntervalColumn[Model, Type]) IsNotNull() contract.Where {
 	}
 }
 
-// EqPtr returns an equality check condition against a pointer value.
+// EqPtr returns an equality check condition against a pointer value, or IS NULL
+// when val is nil.
 func (c NullableIntervalColumn[Model, Type]) EqPtr(val *Type) contract.Where {
+	if val == nil {
+		return c.IsNull()
+	}
+
 	return c.Eq(*val)
 }
 
-// NeqPtr returns an inequality check condition against a pointer value.
+// NeqPtr returns an inequality check condition against a pointer value, or IS
+// NOT NULL when val is nil.
 func (c NullableIntervalColumn[Model, Type]) NeqPtr(val *Type) contract.Where {
+	if val == nil {
+		return c.IsNotNull()
+	}
+
 	return c.Neq(*val)
 }
 

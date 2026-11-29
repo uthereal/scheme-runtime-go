@@ -47,13 +47,23 @@ func (c NullableByteColumn[Model]) IsNotNull() contract.Where {
 	}
 }
 
-// EqPtr returns an equality check condition against a pointer value.
+// EqPtr returns an equality check condition against a pointer value, or IS NULL
+// when val is nil.
 func (c NullableByteColumn[Model]) EqPtr(val *[]byte) contract.Where {
+	if val == nil {
+		return c.IsNull()
+	}
+
 	return c.Eq(*val)
 }
 
-// NeqPtr returns an inequality check condition against a pointer value.
+// NeqPtr returns an inequality check condition against a pointer value, or IS
+// NOT NULL when val is nil.
 func (c NullableByteColumn[Model]) NeqPtr(val *[]byte) contract.Where {
+	if val == nil {
+		return c.IsNotNull()
+	}
+
 	return c.Neq(*val)
 }
 

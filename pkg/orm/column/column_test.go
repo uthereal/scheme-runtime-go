@@ -154,4 +154,3 @@ func Test_Column_ToTypedSlice_NetIP(t *testing.T) {
 	typedPtr := c.ToTypedSlice(ptrSlice)
 	assert.Equal(t, []*netip.Addr{&ip1, &ip2}, typedPtr)
 }
-

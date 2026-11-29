@@ -32,10 +32,15 @@ func (c NullableNumericColumn[Model, Type]) IsNotNull() contract.Where {
 	}
 }
 
-// EqPtr returns an equality check condition against a pointer value.
+// EqPtr returns an equality check condition against a pointer value, or IS NULL
+// when val is nil.
 func (c NullableNumericColumn[Model, Type]) EqPtr(
 	val *Type,
 ) contract.Where {
+	if val == nil {
+		return c.IsNull()
+	}
+
 	return where.BasicWhere{
 		Column:   c.Name,
 		Operator: contract.OpEqual,
@@ -44,10 +49,15 @@ func (c NullableNumericColumn[Model, Type]) EqPtr(
 	}
 }
 
-// NeqPtr returns an inequality check condition against a pointer value.
+// NeqPtr returns an inequality check condition against a pointer value, or IS
+// NOT NULL when val is nil.
 func (c NullableNumericColumn[Model, Type]) NeqPtr(
 	val *Type,
 ) contract.Where {
+	if val == nil {
+		return c.IsNotNull()
+	}
+
 	return where.BasicWhere{
 		Column:   c.Name,
 		Operator: contract.OpNotEqual,

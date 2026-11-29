@@ -132,10 +132,15 @@ func (c NullableGeoColumn[Model, GeoType]) IsNotNull() contract.Where {
 	}
 }
 
-// EqPtr returns an equality check condition against a pointer value.
+// EqPtr returns an equality check condition against a pointer value, or IS NULL
+// when val is nil.
 func (c NullableGeoColumn[Model, GeoType]) EqPtr(
 	val *GeoType,
 ) contract.Where {
+	if val == nil {
+		return c.IsNull()
+	}
+
 	return where.BasicWhere{
 		Column:   c.Name,
 		Operator: contract.OpEqual,
@@ -144,10 +149,15 @@ func (c NullableGeoColumn[Model, GeoType]) EqPtr(
 	}
 }
 
-// NeqPtr returns an inequality check condition against a pointer value.
+// NeqPtr returns an inequality check condition against a pointer value, or IS
+// NOT NULL when val is nil.
 func (c NullableGeoColumn[Model, GeoType]) NeqPtr(
 	val *GeoType,
 ) contract.Where {
+	if val == nil {
+		return c.IsNotNull()
+	}
+
 	return where.BasicWhere{
 		Column:   c.Name,
 		Operator: contract.OpNotEqual,

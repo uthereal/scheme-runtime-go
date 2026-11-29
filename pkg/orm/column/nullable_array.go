@@ -30,10 +30,15 @@ func (c NullableArrayColumn[Model, Elem]) IsNotNull() contract.Where {
 	}
 }
 
-// EqPtr returns an equality check condition against a pointer value.
+// EqPtr returns an equality check condition against a pointer value, or IS NULL
+// when val is nil.
 func (c NullableArrayColumn[Model, Elem]) EqPtr(
 	val *[]Elem,
 ) contract.Where {
+	if val == nil {
+		return c.IsNull()
+	}
+
 	return where.BasicWhere{
 		Column:   c.Name,
 		Operator: contract.OpEqual,
@@ -42,10 +47,15 @@ func (c NullableArrayColumn[Model, Elem]) EqPtr(
 	}
 }
 
-// NeqPtr returns an inequality check condition against a pointer value.
+// NeqPtr returns an inequality check condition against a pointer value, or IS
+// NOT NULL when val is nil.
 func (c NullableArrayColumn[Model, Elem]) NeqPtr(
 	val *[]Elem,
 ) contract.Where {
+	if val == nil {
+		return c.IsNotNull()
+	}
+
 	return where.BasicWhere{
 		Column:   c.Name,
 		Operator: contract.OpNotEqual,
