@@ -72,3 +72,61 @@ func Test_EnumStringField_BuildCondition(t *testing.T) {
 	_, err = f.BuildCondition(contract.OpEq, invalidArg)
 	assert.Error(t, err)
 }
+
+func TestNewMappedStringEnumField(t *testing.T) {
+	subject := mockEnumStringSubject{
+		EqFunc:  func(v string) string { return "eq:" + v },
+		NeqFunc: func(v string) string { return "neq:" + v },
+	}
+	allowed := map[string]string{
+		"ITEM_TYPE_WEAPON": "weapon",
+		"weapon":           "weapon",
+	}
+	f := NewMappedStringEnumField[string, string](subject, allowed)
+
+	parseArg := func(expr string) *aip160.Arg {
+		t.Helper()
+		filter, err := aip160.ParseFilter(expr)
+		assert.NoError(t, err)
+		return filter.Expression.Sequences[0].Factors[0].Terms[0].Simple.Restriction.Arg
+	}
+
+	assert.Equal(t, contract.TypeEnum, f.Type())
+
+	tests := []struct {
+		name string
+		expr string
+		op   contract.Aip160Operator
+		want string
+	}{
+		{name: "proto name eq", expr: `type = "ITEM_TYPE_WEAPON"`, op: contract.OpEq, want: "eq:weapon"},
+		{name: "db name eq", expr: `type = "weapon"`, op: contract.OpEq, want: "eq:weapon"},
+		{name: "proto name neq", expr: `type != "ITEM_TYPE_WEAPON"`, op: contract.OpNotEq, want: "neq:weapon"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			arg := parseArg(tt.expr)
+			assert.NoError(t, f.ValidateArg(arg))
+			got, err := f.BuildCondition(tt.op, arg)
+			assert.NoError(t, err)
+			assert.Equal(t, tt.want, got)
+		})
+	}
+
+	errTests := []struct {
+		name string
+		expr string
+		op   contract.Aip160Operator
+	}{
+		{name: "unknown enum value", expr: `type = "bogus"`, op: contract.OpEq},
+		{name: "unsupported operator", expr: `type = "weapon"`, op: contract.OpGt},
+	}
+	for _, tt := range errTests {
+		t.Run(tt.name, func(t *testing.T) {
+			arg := parseArg(tt.expr)
+			_, err := f.BuildCondition(tt.op, arg)
+			assert.Error(t, err)
+		})
+	}
+	assert.Error(t, f.ValidateArg(parseArg(`type = "bogus"`)))
+}
