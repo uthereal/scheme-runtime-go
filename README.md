@@ -57,6 +57,10 @@ go vet ./...
 go test -race ./...
 ```
 
+## Security
+
+If you discover a security vulnerability, report it privately through [GitHub's private vulnerability reporting](https://github.com/uthereal/scheme-runtime-go/security/advisories/new).
+
 ## License
 
 `scheme-runtime-go` is open-sourced software licensed under the [MIT license](LICENSE).
