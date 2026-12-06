@@ -3,8 +3,8 @@ package single
 import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/aip160/fields"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/aip160/fields"
 )
 
 // GlobalGroupAip160Fields defines global search fields for Group models.

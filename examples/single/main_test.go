@@ -14,10 +14,10 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/where"
-	"github.com/uthereal/scheme-runtime-go/pkg/testutil"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/where"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/testutil"
 )
 
 // schemaDDL defines the single-schema database tables for testing.

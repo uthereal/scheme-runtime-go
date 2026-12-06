@@ -1,6 +1,6 @@
 package where
 
-import "github.com/uthereal/scheme-runtime-go/pkg/contract"
+import "github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 
 // BasicWhere represents a standard column-value comparison
 // condition (e.g., column = value).

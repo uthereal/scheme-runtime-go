@@ -1,6 +1,6 @@
 package where
 
-import "github.com/uthereal/scheme-runtime-go/pkg/contract"
+import "github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 
 // NestedWhere represents a grouped/nested set of query conditions
 // enclosed in parentheses.

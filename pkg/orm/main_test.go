@@ -7,8 +7,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/column"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/column"
 )
 
 // mockDb is a mock database implementation for ORM testing.

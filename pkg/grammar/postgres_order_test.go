@@ -4,8 +4,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/order"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/order"
 )
 
 // Test_PostgresGrammar_CompileOrders_Empty tests compileOrders with empty

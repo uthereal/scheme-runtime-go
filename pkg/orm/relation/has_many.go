@@ -1,8 +1,8 @@
 package relation
 
 import (
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm"
 )
 
 // HasMany represents a 1:N relationship where the parent model has many

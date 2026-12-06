@@ -1,6 +1,6 @@
 package where
 
-import "github.com/uthereal/scheme-runtime-go/pkg/contract"
+import "github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 
 // JsonWhere represents a JSON key comparison
 // (e.g., column->>'key' = value).

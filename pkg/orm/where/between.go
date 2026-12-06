@@ -1,6 +1,6 @@
 package where
 
-import "github.com/uthereal/scheme-runtime-go/pkg/contract"
+import "github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 
 // BetweenWhere represents a range-boundary comparison
 // condition (e.g., column BETWEEN min AND max).

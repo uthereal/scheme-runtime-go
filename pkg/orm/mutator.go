@@ -1,6 +1,6 @@
 package orm
 
-import "github.com/uthereal/scheme-runtime-go/pkg/contract"
+import "github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 
 // mutatorToColumnValues converts a mutator to column values.
 func (qb *QueryBuilder[Model, Mutator]) mutatorToColumnValues(

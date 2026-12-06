@@ -1,9 +1,9 @@
 package single
 
 import (
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
-	"github.com/uthereal/scheme-runtime-go/pkg/grammar"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/grammar"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm"
 )
 
 // NewUserQuery constructs a QueryBuilder for User.

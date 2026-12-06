@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 )
 
 // compileOrders compiles query ORDER BY clauses into SQL.

@@ -1,6 +1,6 @@
 package where
 
-import "github.com/uthereal/scheme-runtime-go/pkg/contract"
+import "github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 
 // SubQueryWhere represents a column comparison against a scalar sub-query
 // result (e.g., column = (SELECT ...)).

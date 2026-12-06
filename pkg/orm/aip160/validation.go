@@ -1,6 +1,6 @@
 package aip160
 
-import "github.com/uthereal/scheme-runtime-go/pkg/contract"
+import "github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 
 // operatorMap is a map from operators to their allowed status.
 type operatorMap map[contract.Aip160Operator]bool

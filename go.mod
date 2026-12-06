@@ -1,4 +1,4 @@
-module github.com/uthereal/scheme-runtime-go
+module github.com/uthereal/scheme-runtime-psql-go
 
 go 1.27
 

@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 )
 
 // Test_HasOperator_Supported tests supported operators for each type.

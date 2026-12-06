@@ -1,6 +1,6 @@
 package grammar
 
-import "github.com/uthereal/scheme-runtime-go/pkg/contract"
+import "github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 
 // mockQueryState is a mock implementation of contract.QueryStateProvider
 // for testing.

@@ -3,8 +3,8 @@ package column
 import (
 	"time"
 
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/where"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/where"
 )
 
 // TimestampColumn represents a strongly-typed column schema for timestamp

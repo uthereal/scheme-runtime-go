@@ -1,7 +1,7 @@
 package multi
 
 import (
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 )
 
 // RoleMutator manages mutations for Role fields.

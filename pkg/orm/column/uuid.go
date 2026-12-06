@@ -5,8 +5,8 @@ import (
 	"reflect"
 
 	"github.com/google/uuid"
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/where"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/where"
 )
 
 // UUIDColumn represents a strongly-typed column schema for UUID fields.

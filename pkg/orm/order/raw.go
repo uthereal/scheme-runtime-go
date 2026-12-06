@@ -1,6 +1,6 @@
 package order
 
-import "github.com/uthereal/scheme-runtime-go/pkg/contract"
+import "github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 
 // RawOrder models sorting by a raw SQL expression.
 type RawOrder struct {

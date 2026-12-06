@@ -1,6 +1,6 @@
 package where
 
-import "github.com/uthereal/scheme-runtime-go/pkg/contract"
+import "github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 
 // DateWhere represents a date/time component extraction and
 // comparison condition (e.g., DATE(column) = value).

@@ -1,8 +1,8 @@
 package relation
 
 import (
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm"
 )
 
 // BelongsTo represents an N:1 relationship where the parent model belongs

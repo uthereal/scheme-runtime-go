@@ -5,9 +5,9 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/order"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/where"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/order"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/where"
 )
 
 // Test_PostgresGrammar_CompileSelect_Basic tests compiling a basic SELECT

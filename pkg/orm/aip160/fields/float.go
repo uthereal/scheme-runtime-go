@@ -3,8 +3,8 @@ package fields
 import (
 	"fmt"
 
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
-	ormaip160 "github.com/uthereal/scheme-runtime-go/pkg/orm/aip160"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
+	ormaip160 "github.com/uthereal/scheme-runtime-psql-go/pkg/orm/aip160"
 	luciaip160 "go.chromium.org/luci/common/data/aip160"
 	"golang.org/x/exp/constraints"
 )

@@ -4,9 +4,9 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/where"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/where"
 )
 
 // Test_BelongsTo_Where tests the Where method of the BelongsTo struct.

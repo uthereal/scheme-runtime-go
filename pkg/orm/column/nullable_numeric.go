@@ -3,9 +3,9 @@ package column
 import (
 	"cmp"
 
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/order"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/where"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/order"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/where"
 )
 
 // NullableNumericColumn represents a strongly-typed column schema

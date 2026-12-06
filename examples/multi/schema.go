@@ -1,8 +1,8 @@
 package multi
 
 import (
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/column"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/relation"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/column"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/relation"
 )
 
 // Schema defines the type-safe column schema metadata.

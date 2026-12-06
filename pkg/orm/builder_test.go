@@ -10,11 +10,11 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
-	"github.com/uthereal/scheme-runtime-go/pkg/grammar"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/aip160/fields"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/order"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/where"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/grammar"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/aip160/fields"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/order"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/where"
 	freightv1 "go.einride.tech/aip/proto/gen/einride/example/freight/v1"
 )
 

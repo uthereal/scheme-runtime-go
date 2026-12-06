@@ -1,6 +1,6 @@
 package order
 
-import "github.com/uthereal/scheme-runtime-go/pkg/contract"
+import "github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 
 // SubQueryOrder models ordering by a scalar subquery.
 type SubQueryOrder struct {

@@ -1,6 +1,6 @@
 package where
 
-import "github.com/uthereal/scheme-runtime-go/pkg/contract"
+import "github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 
 // NullWhere represents a nullability check condition (e.g., column IS NULL
 // or column IS NOT NULL).

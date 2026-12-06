@@ -1,6 +1,6 @@
 package where
 
-import "github.com/uthereal/scheme-runtime-go/pkg/contract"
+import "github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 
 // ExistsWhere represents a sub-query existence check
 // condition (e.g., EXISTS (SELECT 1 ...)).

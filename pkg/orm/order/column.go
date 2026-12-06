@@ -1,6 +1,6 @@
 package order
 
-import "github.com/uthereal/scheme-runtime-go/pkg/contract"
+import "github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
 
 // ColumnOrder models a standard column sort, representing options like
 // ORDER BY created_at DESC NULLS LAST.

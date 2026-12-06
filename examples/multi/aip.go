@@ -1,8 +1,8 @@
 package multi
 
 import (
-	"github.com/uthereal/scheme-runtime-go/pkg/contract"
-	"github.com/uthereal/scheme-runtime-go/pkg/orm/aip160/fields"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/contract"
+	"github.com/uthereal/scheme-runtime-psql-go/pkg/orm/aip160/fields"
 )
 
 // GlobalTenantUserAip160Fields defines global search fields for TenantUser.
